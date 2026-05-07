@@ -269,6 +269,15 @@ function filterCards(category) {
   filterButtons.forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-filter') === category);
   });
+
+  // Update subtitle to reflect active filter
+  const subtitle = document.getElementById('activitiesSubtitle');
+  if (category === 'all') {
+    subtitle.textContent = 'Click a card button to add the activity to your personal list.';
+  } else {
+    const label = category.charAt(0).toUpperCase() + category.slice(1);
+    subtitle.textContent = 'Showing ' + visibleCount + ' ' + label + ' activit' + (visibleCount === 1 ? 'y' : 'ies') + '. Click a card to add it to your list.';
+  }
 }
 
 // Filter bar buttons
