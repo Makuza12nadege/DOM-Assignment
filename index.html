@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explorer Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="light-mode">
+
+    <!-- ===== NAVIGATION BAR ===== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-brand">Explorer Hub</div>
+
+      <!-- Hamburger icon (small screens) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#activities" class="nav-link" data-section="activities">Activities</a></li>
+
+        <!-- Nested dropdown menu -->
+        <li class="dropdown">
+          <a href="#" class="nav-link dropdown-toggle" id="dropdownToggle">
+            Explore &#9662;
+          </a>
+          <ul class="dropdown-menu" id="dropdownMenu">
+            <li><a href="#activities" class="nav-link dropdown-filter" data-filter="nature">Nature</a></li>
+            <li><a href="#activities" class="nav-link dropdown-filter" data-filter="food">Food</a></li>
+            <li><a href="#activities" class="nav-link dropdown-filter" data-filter="culture">Culture</a></li>
+            <li><a href="#activities" class="nav-link dropdown-filter" data-filter="adventure">Adventure</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#mylist" class="nav-link" data-section="mylist">My List</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <!-- Dark mode toggle -->
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">Dark Mode</button>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="home">
+
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1 id="heroTitle">Discover Your Next Adventure</h1>
+        <p id="heroText" class="hero-paragraph">
+          Welcome to Explorer Hub — your go-to place for finding exciting activities,
+          hidden gems, and unforgettable experiences around the world.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="changeTextBtn">Inspire Me</button>
+          <button class="btn btn-secondary" id="resetTextBtn">Reset Text</button>
+        </div>
+      </section>
+
+      <!-- Input & Display Section -->
+      <section class="section input-section" id="contact">
+        <h2>Share Your Thoughts</h2>
+        <p>Tell us what kind of adventure you're looking for:</p>
+        <div class="input-group">
+          <input
+            type="text"
+            id="userInput"
+            class="text-input"
+            placeholder="e.g. I want to explore mountains..."
+            maxlength="120"
+          />
+          <button class="btn btn-primary" id="displayInputBtn">Submit</button>
+        </div>
+        <div id="inputDisplay" class="input-display hidden">
+          <strong>You said:</strong> <span id="inputText"></span>
+        </div>
+      </section>
+
+      <!-- Activity Cards Section -->
+      <section class="section" id="activities">
+        <h2>Featured Activities</h2>
+        <p>Click a card button to add the activity to your personal list.</p>
+
+        <!-- Category filter buttons -->
+        <div class="filter-bar" id="filterBar">
+          <button class="btn btn-filter active" data-filter="all">All</button>
+          <button class="btn btn-filter" data-filter="nature">Nature</button>
+          <button class="btn btn-filter" data-filter="food">Food</button>
+          <button class="btn btn-filter" data-filter="culture">Culture</button>
+          <button class="btn btn-filter" data-filter="adventure">Adventure</button>
+        </div>
+
+        <p id="noCardsMsg" class="empty-msg hidden">No activities found in this category.</p>
+
+        <div class="cards-grid" id="cardsGrid">
+
+          <div class="card" data-activity="Hiking at Sunrise Peak" data-category="nature">
+            <h3 class="card-title">Sunrise Peak Hike</h3>
+            <p class="card-desc">
+              Trek through breathtaking mountain trails and catch a stunning
+              sunrise from the summit. Suitable for intermediate hikers.
+            </p>
+            <span class="card-tag">Nature</span>
+            <button class="btn btn-card" data-activity="Hiking at Sunrise Peak">+ Add to My List</button>
+          </div>
+
+          <div class="card" data-activity="Street Food Tour" data-category="food">
+            <h3 class="card-title">Street Food Tour</h3>
+            <p class="card-desc">
+              Explore the vibrant local food scene with a guided street food
+              tour. Taste authentic dishes from over 10 different vendors.
+            </p>
+            <span class="card-tag">Food</span>
+            <button class="btn btn-card" data-activity="Street Food Tour">+ Add to My List</button>
+          </div>
+
+          <div class="card" data-activity="Cultural Museum Visit" data-category="culture">
+            <h3 class="card-title">Cultural Museum Visit</h3>
+            <p class="card-desc">
+              Immerse yourself in local history and art at the city's most
+              celebrated cultural museum. Guided tours available daily.
+            </p>
+            <span class="card-tag">Culture</span>
+            <button class="btn btn-card" data-activity="Cultural Museum Visit">+ Add to My List</button>
+          </div>
+
+          <div class="card" data-activity="White Water Rafting" data-category="adventure">
+            <h3 class="card-title">White Water Rafting</h3>
+            <p class="card-desc">
+              Feel the rush of navigating wild rapids with an experienced guide.
+              Safety gear provided. Minimum age: 14 years.
+            </p>
+            <span class="card-tag">Adventure</span>
+            <button class="btn btn-card" data-activity="White Water Rafting">+ Add to My List</button>
+          </div>
+
+          <div class="card" data-activity="Sunset Kayaking" data-category="nature">
+            <h3 class="card-title">Sunset Kayaking</h3>
+            <p class="card-desc">
+              Paddle through calm coastal waters as the sun dips below the
+              horizon. A peaceful and scenic experience for all skill levels.
+            </p>
+            <span class="card-tag">Nature</span>
+            <button class="btn btn-card" data-activity="Sunset Kayaking">+ Add to My List</button>
+          </div>
+
+          <div class="card" data-activity="Local Cooking Class" data-category="food">
+            <h3 class="card-title">Local Cooking Class</h3>
+            <p class="card-desc">
+              Learn to cook traditional recipes from a local chef. Take home
+              new skills and a printed recipe booklet.
+            </p>
+            <span class="card-tag">Food</span>
+            <button class="btn btn-card" data-activity="Local Cooking Class">+ Add to My List</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- My List Section -->
+      <section class="section" id="mylist">
+        <h2>My Activity List</h2>
+        <p>Add activities from the cards above, or type your own below. <em>Click any item to remove it.</em></p>
+
+        <!-- Search -->
+        <div class="search-group">
+          <input
+            type="text"
+            id="searchInput"
+            class="text-input"
+            placeholder="Search your list..."
+          />
+        </div>
+
+        <!-- Add custom item -->
+        <div class="input-group">
+          <input
+            type="text"
+            id="listInput"
+            class="text-input"
+            placeholder="Add a custom activity..."
+            maxlength="80"
+          />
+          <button class="btn btn-primary" id="addItemBtn">Add</button>
+        </div>
+
+        <!-- The dynamic list -->
+        <ul class="activity-list" id="activityList">
+          <!-- Items added dynamically -->
+        </ul>
+
+        <p id="emptyMsg" class="empty-msg">Your list is empty. Start adding activities!</p>
+        <p id="noResultsMsg" class="empty-msg hidden">No matching activities found.</p>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+      <div class="footer-content">
+        <p><strong>Explorer Hub</strong> — Discover. Experience. Remember.</p>
+        <p class="footer-sub">Built with HTML, CSS &amp; JavaScript</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
